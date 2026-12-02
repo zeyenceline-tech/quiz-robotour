@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Quiz RoboTour Saison 1</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #176b87, #103b5c);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.card {
+    background: #ffffff;
+    width: 90%;
+    max-width: 650px;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+h1 {
+    color: #176b87;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+#progress {
+    color: #777;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+#question {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+.answer {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    background: #d9f0f5;
+    color: #174b60;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.answer:hover {
+    background: #bce3ed;
+    transform: scale(1.02);
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: #176b87;
+    min-height: 55px;
+}
+
+#stars {
+    font-size: 26px;
+    margin: 10px 0 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🤖🌍 Quiz RoboTour — Saison 1</h1>
+    <div id="progress"></div>
+    <div id="stars">☆☆☆☆☆</div>
+    <div id="question"></div>
+    <div id="answers"></div>
+    <div id="message"></div>
+</div>
+
+<script>
+
+const questions = [
+
+{
+    question: "Quelle est la toute première mission de RoboTour ?",
+    answers: [
+        "Réparer une fusée",
+        "Explorer le monde et se faire des amis",
+        "Construire un château"
+    ],
+    correct: 1,
+    explanation: "Léon lui confie la mission de découvrir le monde et de rencontrer de nouveaux amis."
+},
+
+{
+    question: "Pourquoi la pâte du boulanger ne levait-elle pas correctement ?",
+    answers: [
+        "La boulangerie était trop froide",
+        "Il manquait de farine",
+        "Le four était trop chaud"
+    ],
+    correct: 0,
+    explanation: "RoboTour découvre que la boulangerie est trop froide pour permettre à la pâte de lever."
+},
+
+{
+    question: "Dans quel pays RoboTour découvre-t-il les pyramides ?",
+    answers: [
+        "En Italie",
+        "Au Japon",
+        "En Égypte"
+    ],
+    correct: 2,
+    explanation: "RoboTour se rend en Égypte pour découvrir une mystérieuse pyramide avec Lina."
+},
+
+{
+    question: "Comment RoboTour et Lina réussissent-ils à entrer dans la pyramide ?",
+    answers: [
+        "Ils appellent Léon",
+        "Ils dégagent ensemble l'entrée recouverte de sable",
+        "Ils construisent une nouvelle porte"
+    ],
+    correct: 1,
+    explanation: "Ils coopèrent pour enlever le sable qui bloque l'entrée."
+},
+
+{
+    question: "Que découvre RoboTour au Japon lors de son voyage parmi les cerisiers ?",
+    answers: [
+        "La beauté des fleurs de printemps",
+        "Des montagnes de neige",
+        "Un grand désert"
+    ],
+    correct: 0,
+    explanation: "Il découvre un parc magnifique rempli de cerisiers en fleurs."
+},
+
+{
+    question: "Comment RoboTour et Aiko protègent-ils les jeunes cerisiers ?",
+    answers: [
+        "En les recouvrant de peinture",
+        "En les déplaçant dans une maison",
+        "En créant un chemin balisé"
+    ],
+    correct: 2,
+    explanation: "Ils installent des cordes et des panneaux pour guider les visiteurs."
+},
+
+{
+    question: "Dans quel pays RoboTour découvre-t-il un carnaval plein de couleurs ?",
+    answers: [
+        "En Norvège",
+        "Au Brésil",
+        "En Grèce"
+    ],
+    correct: 1,
+    explanation: "RoboTour rencontre Pedro au Brésil, pendant les préparatifs du carnaval."
+},
+
+{
+    question: "Comment les amis réussissent-ils à décorer le carnaval ?",
+    answers: [
+        "Chacun partage les couleurs qu'il possède",
+        "RoboTour fabrique toutes les couleurs seul",
+        "Ils achètent uniquement des décorations bleues"
+    ],
+    correct: 0,
+    explanation: "Le partage permet de réunir toutes les couleurs nécessaires."
+},{
+    question: "Quel animal RoboTour découvre-t-il en Australie ?",
+    answers: [
+        "Un panda",
+        "Un dauphin",
+        "Un koala"
+    ],
+    correct: 2,
+    explanation: "RoboTour rencontre Kiwi, un koala qui aime faire de longues siestes."
+},
+
+{
+    question: "Pourquoi Kiwi dort-il autant ?",
+    answers: [
+        "Parce qu'il a peur du bruit",
+        "Parce que son alimentation lui demande beaucoup d'énergie",
+        "Parce qu'il ne sait pas courir"
+    ],
+    correct: 1,
+    explanation: "Les koalas dorment de nombreuses heures car leur alimentation est énergivore."
+},
+
+{
+    question: "Quel phénomène RoboTour et Emil veulent-ils observer en Norvège ?",
+    answers: [
+        "Les aurores boréales",
+        "Les volcans",
+        "Les arcs-en-ciel"
+    ],
+    correct: 0,
+    explanation: "Emil rêve d'admirer les magnifiques lumières des aurores boréales."
+},
+
+{
+    question: "Pourquoi doivent-ils attendre patiemment dans la clairière ?",
+    answers: [
+        "Pour entendre les animaux chanter",
+        "Pour voir les fleurs s'ouvrir",
+        "Pour que les aurores boréales apparaissent"
+    ],
+    correct: 2,
+    explanation: "Les aurores boréales apparaissent dans le ciel lorsqu'ils attendent la nuit."
+},
+
+{
+    question: "Quel art Sofia fait-elle découvrir à RoboTour en Italie ?",
+    answers: [
+        "La peinture sur bois",
+        "La mosaïque",
+        "La sculpture sur glace"
+    ],
+    correct: 1,
+    explanation: "Sofia participe à la création d'une mosaïque sur la place de son village."
+},
+
+{
+    question: "Que découvrent RoboTour et Sofia en retrouvant les pièces manquantes ?",
+    answers: [
+        "Chaque petit fragment a sa place",
+        "Seules les grandes pièces sont utiles",
+        "Une mosaïque doit être d'une seule couleur"
+    ],
+    correct: 0,
+    explanation: "Même les petits fragments contribuent à créer une belle œuvre."
+},
+
+{
+    question: "Quel papillon RoboTour découvre-t-il au Mexique ?",
+    answers: [
+        "Le papillon blanc",
+        "Le papillon de nuit",
+        "Le papillon monarque"
+    ],
+    correct: 2,
+    explanation: "Luna lui présente les papillons monarques et leur incroyable migration."
+},
+
+{
+    question: "Comment les papillons monarques peuvent-ils s'orienter pendant leur voyage ?",
+    answers: [
+        "Grâce aux poissons",
+        "Grâce à des repères naturels comme la position du soleil",
+        "Grâce aux montagnes uniquement"
+    ],
+    correct: 1,
+    explanation: "Ils utilisent notamment la position du soleil pour s'orienter."
+},
+
+{
+    question: "Pourquoi les lumières du village peuvent-elles poser problème aux bébés tortues en Grèce ?",
+    answers: [
+        "Elles peuvent les désorienter",
+        "Elles les empêchent de grandir",
+        "Elles attirent les poissons"
+    ],
+    correct: 0,
+    explanation: "Les lumières vives risquent de détourner les petites tortues de leur chemin vers la mer."
+},
+
+{
+    question: "Que font RoboTour et Noé avec les feuilles d'automne au Canada ?",
+    answers: [
+        "Ils les jettent dans la rivière",
+        "Ils les utilisent pour nourrir les oiseaux",
+        "Ils les trient et créent un arbre multicolore"
+    ],
+    correct: 2,
+    explanation: "Ils classent les feuilles et les utilisent pour réaliser une belle création."
+},
+
+{
+    question: "Quelle idée Meera a-t-elle pour économiser l'eau dans son jardin en Inde ?",
+    answers: [
+        "Arroser les plantes toute la journée",
+        "Récupérer l'eau de pluie",
+        "Couper toutes les fleurs"
+    ],
+    correct: 1,
+    explanation: "Elle imagine un système pour récupérer l'eau de pluie et arroser son jardin."
+},
+
+{
+    question: "Que faut-il faire pour découvrir les carpes koï dans le jardin japonais ?",
+    answers: [
+        "Ralentir et observer patiemment",
+        "Faire beaucoup de bruit",
+        "Remuer l'eau rapidement"
+    ],
+    correct: 0,
+    explanation: "En prenant le temps d'observer, RoboTour et Haruto découvrent les magnifiques poissons."
+}
+
+];const questionBox = document.getElementById("question");
+const answersBox = document.getElementById("answers");
+const messageBox = document.getElementById("message");
+const progressBox = document.getElementById("progress");
+const starsBox = document.getElementById("stars");
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+
+function afficherQuestion() {
+
+    messageBox.innerHTML = "";
+    answered = false;
+
+    if (current >= questions.length) {
+
+        document.querySelector(".card").innerHTML = `
+            <h1>🎉 Bravo !</h1>
+
+            <h2>Ton score :</h2>
+
+            <div style="font-size:40px">
+                ${"⭐".repeat(Math.min(score, 5))}
+            </div>
+
+            <p style="font-size:18px;">
+                Tu as trouvé ${score} bonnes réponses
+                sur ${questions.length} !
+            </p>
+
+            <button class="answer" onclick="location.reload()">
+                🔄 Rejouer
+            </button>
+        `;
+
+        return;
+    }
+
+    const q = questions[current];
+
+    questionBox.innerHTML = q.question;
+
+    progressBox.innerHTML =
+        "Question " + (current + 1) + " / " + questions.length;
+
+    answersBox.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer";
+        button.innerHTML = answer;
+
+        button.onclick = function() {
+            verifier(index);
+        };
+
+        answersBox.appendChild(button);
+
+    });
+
+}
+
+
+function verifier(index) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const bonne = questions[current].correct;
+
+    if (index === bonne) {
+
+        score++;
+
+        messageBox.innerHTML =
+            "🌟 Bravo !<br>" +
+            questions[current].explanation;
+
+    } else {
+
+        messageBox.innerHTML =
+            "😊 Presque !<br>" +
+            questions[current].explanation;
+
+    }
+
+    mettreEtoiles();
+
+    current++;
+
+    setTimeout(function() {
+        afficherQuestion();
+    }, 2500);
+
+}
+
+
+function mettreEtoiles() {
+
+    let affichage = "";
+
+    for (let i = 0; i < 5; i++) {
+
+        if (i < Math.min(score, 5)) {
+            affichage += "⭐";
+        } else {
+            affichage += "☆";
+        }
+
+    }
+
+    starsBox.innerHTML = affichage;
+
+}
+
+
+afficherQuestion();
+
+</script>
+
+</body>
+</html>
